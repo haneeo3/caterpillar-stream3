@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "subtitle": "Browser/Mobile",
+      "icon": "/icons/aws/general/user.png"
+    },
+    {
+      "id": "s3-website",
+      "label": "S3 Static Website",
+      "subtitle": "Frontend Hosting",
+      "icon": "/icons/aws/storage/simple-storage-service-s3.png"
+    },
+    {
+      "id": "api-gateway",
+      "label": "API Gateway",
+      "subtitle": "HTTP API",
+      "icon": "/icons/aws/mobile/api-gateway.png"
+    },
+    {
+      "id": "lambda-upload",
+      "label": "Lambda Function",
+      "subtitle": "Upload URL Generator",
+      "icon": "/icons/aws/compute/lambda.png"
+    },
+    {
+      "id": "lambda-list",
+      "label": "Lambda Function",
+      "subtitle": "List Videos",
+      "icon": "/icons/aws/compute/lambda.png"
+    },
+    {
+      "id": "lambda-delete",
+      "label": "Lambda Function",
+      "subtitle": "Delete Video",
+      "icon": "/icons/aws/compute/lambda.png"
+    },
+    {
+      "id": "s3-videos",
+      "label": "S3 Bucket",
+      "subtitle": "Video Storage (Private)",
+      "icon": "/icons/aws/storage/simple-storage-service-s3-bucket-with-objects.png"
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "subtitle": "Monitoring & Logs",
+      "icon": "/icons/aws/management/cloudwatch.png"
+    },
+    {
+      "id": "iam-role",
+      "label": "IAM Role",
+      "subtitle": "Lambda Execution",
+      "icon": "/icons/aws/security/identity-and-access-management-iam.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "user-to-website",
+      "source": "user",
+      "target": "s3-website",
+      "label": "accesses"
+    },
+    {
+      "id": "user-to-api",
+      "source": "user",
+      "target": "api-gateway",
+      "label": "API calls"
+    },
+    {
+      "id": "user-to-s3-direct",
+      "source": "user",
+      "target": "s3-videos",
+      "label": "uploads via pre-signed URL"
+    },
+    {
+      "id": "api-to-upload-lambda",
+      "source": "api-gateway",
+      "target": "lambda-upload",
+      "label": "POST /upload-url"
+    },
+    {
+      "id": "api-to-list-lambda",
+      "source": "api-gateway",
+      "target": "lambda-list",
+      "label": "GET /videos"
+    },
+    {
+      "id": "api-to-delete-lambda",
+      "source": "api-gateway",
+      "target": "lambda-delete",
+      "label": "DELETE /video/{id}"
+    },
+    {
+      "id": "upload-lambda-to-s3",
+      "source": "lambda-upload",
+      "target": "s3-videos",
+      "label": "generates pre-signed URLs"
+    },
+    {
+      "id": "list-lambda-to-s3",
+      "source": "lambda-list",
+      "target": "s3-videos",
+      "label": "lists objects & metadata"
+    },
+    {
+      "id": "delete-lambda-to-s3",
+      "source": "lambda-delete",
+      "target": "s3-videos",
+      "label": "deletes objects"
+    },
+    {
+      "id": "lambdas-to-cloudwatch",
+      "source": "lambda-upload",
+      "target": "cloudwatch",
+      "label": "logs"
+    },
+    {
+      "id": "lambdas-to-cloudwatch-2",
+      "source": "lambda-list",
+      "target": "cloudwatch",
+      "label": "logs"
+    },
+    {
+      "id": "lambdas-to-cloudwatch-3",
+      "source": "lambda-delete",
+      "target": "cloudwatch",
+      "label": "logs"
+    },
+    {
+      "id": "api-to-cloudwatch",
+      "source": "api-gateway",
+      "target": "cloudwatch",
+      "label": "access logs"
+    },
+    {
+      "id": "iam-to-upload-lambda",
+      "source": "iam-role",
+      "target": "lambda-upload",
+      "label": "execution role"
+    },
+    {
+      "id": "iam-to-list-lambda",
+      "source": "iam-role",
+      "target": "lambda-list",
+      "label": "execution role"
+    },
+    {
+      "id": "iam-to-delete-lambda",
+      "source": "iam-role",
+      "target": "lambda-delete",
+      "label": "execution role"
+    }
+  ]
+}
